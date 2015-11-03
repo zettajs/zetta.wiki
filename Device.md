@@ -198,6 +198,8 @@ DeviceDriver.prototype.init = function(config) {
     .remoteDestroy(function(err, cb) {
       if(err) {
         console.log(err);
+        //Error occurred don't delete. 
+        return cb(err);
       } else {
         //can destroy
         cb(null, true);
