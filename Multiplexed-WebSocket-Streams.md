@@ -1,23 +1,4 @@
-## Introduction
-
-In Zetta today, each stream is exposed as a WebSocket link in the API.
-
-### Example
-
-```json
-{
-  "title": "state",
-  "rel": ["monitor", "http://rels.zettajs.io/object-stream"],
-  "href": "ws://zetta-cloud-2.herokuapp.com/servers/Detroit/events?topic=arm%2Fa5cb1a72-c3e7-47b6-818d-6d81b16e9ed4%2Fstate"
-}
-```
-
-Clients subscribe to streams by opening a new WebSocket connection using the URL provided in the API response.
-
-
-## Sub-protocol
-
-A simple WebSocket sub-protocol has been introduced.
+Zetta uses a simple WebSocket sub-protocol for subscribing to multiple streams over one socket.  This feature also allows advanced filtering.
 
 Zetta exposes a link on the root resource of the Client API.
 
