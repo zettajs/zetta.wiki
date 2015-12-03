@@ -1,5 +1,3 @@
-# Multiplexed WebSocket Streams
-
 ## Introduction
 
 In Zetta today, each stream is exposed as a WebSocket link in the API.
