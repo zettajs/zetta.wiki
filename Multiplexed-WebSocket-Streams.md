@@ -22,7 +22,7 @@ A client SHOULD send only one Subscription Request per topic.  Upon a successful
 A subscription request MUST contain the following properties:
 
 * `type` - Must be set to the string "subscribe". (String)
-* `topic` - The topic of the subscription.  See [Topic Format](#heading=h.o9utr0w7v7w6) below for more information.  (String)
+* `topic` - The topic of the subscription.  See [Topic Format](#topic-format) below for more information.  (String)
 
 Optionally, a subscription request MAY contain the following properties:
 
