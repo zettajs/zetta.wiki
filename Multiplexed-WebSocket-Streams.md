@@ -23,7 +23,7 @@ Zetta exposes a link on the root resource of the Client API.
 
 ```json
 {
-  "rel": ["[http://rels.zettajs.io/events](http://rels.zettajs.io/events)"],
+  "rel": ["http://rels.zettajs.io/events"],
   "href": "ws://example.com/events"
 }
 ```
