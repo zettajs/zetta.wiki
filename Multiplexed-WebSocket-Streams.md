@@ -16,26 +16,12 @@ In Zetta today, each stream is exposed as a WebSocket link in the API.
 
 Clients subscribe to streams by opening a new WebSocket connection using the URL provided in the API response.
 
-## Problem
 
-While this approach has worked so far, it is not without its issues.
+## Sub-protocol
 
-1. Each stream subscription requires a new WebSocket connection.  If a client wants to subscribe to many WebSockets, this can become resource intensive and even prohibitive on mobile devices.
-2. If a topic can be inferred based on previously acquired information, clients must crawl the API to find the stream representation before subscribing.  This can introduce latency in the client experience.
+A simple WebSocket sub-protocol has been introduced.
 
-## Scope
-
-A change will impact:
-
-1. HTTP/WebSockets Client API
-2. SPDY Client API
-3. Object stream URL parsing for clients
-
-## Proposed Solution
-
-A simple WebSocket sub-protocol will need to be introduced.
-
-Zetta can expose a new link on the root resource of the Client API.
+Zetta exposes a link on the root resource of the Client API.
 
 ```json
 {
@@ -223,11 +209,3 @@ An Error Message MAY contain the following property:
   "subscriptionId": 2
 }
 ```
-
-### Notes
-
-1. Only Zetta object streams will qualify for this protocol.
-2. We should come up with a WebSocket sub-protocol type.
-3. We should investigate if [WAMP](http://wamp.ws/)/[STOMP](http://jmesnil.net/stomp-websocket/doc/) support would better serve our needs.
-4. Existing functionality should remain.  WebSocket URLs should be in context.
-5. Zetta needs language around clients parsing topics out of URLs to use with the generic subscription link.
