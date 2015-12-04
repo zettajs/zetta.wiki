@@ -1,45 +1,10 @@
-# Multiplexed WebSocket Streams
+Zetta uses a simple WebSocket sub-protocol for subscribing to multiple streams over one socket.  This feature also allows advanced filtering.
 
-## Introduction
-
-In Zetta today, each stream is exposed as a WebSocket link in the API.
-
-### Example
+Zetta exposes a link on the root resource of the Client API.
 
 ```json
 {
-  "title": "state",
-  "rel": ["monitor", "http://rels.zettajs.io/object-stream"],
-  "href": "ws://zetta-cloud-2.herokuapp.com/servers/Detroit/events?topic=arm%2Fa5cb1a72-c3e7-47b6-818d-6d81b16e9ed4%2Fstate"
-}
-```
-
-Clients subscribe to streams by opening a new WebSocket connection using the URL provided in the API response.
-
-## Problem
-
-While this approach has worked so far, it is not without its issues.
-
-1. Each stream subscription requires a new WebSocket connection.  If a client wants to subscribe to many WebSockets, this can become resource intensive and even prohibitive on mobile devices.
-2. If a topic can be inferred based on previously acquired information, clients must crawl the API to find the stream representation before subscribing.  This can introduce latency in the client experience.
-
-## Scope
-
-A change will impact:
-
-1. HTTP/WebSockets Client API
-2. SPDY Client API
-3. Object stream URL parsing for clients
-
-## Proposed Solution
-
-A simple WebSocket sub-protocol will need to be introduced.
-
-Zetta can expose a new link on the root resource of the Client API.
-
-```json
-{
-  "rel": ["[http://rels.zettajs.io/events](http://rels.zettajs.io/events)"],
+  "rel": ["http://rels.zettajs.io/events"],
   "href": "ws://example.com/events"
 }
 ```
@@ -57,7 +22,7 @@ A client SHOULD send only one Subscription Request per topic.  Upon a successful
 A subscription request MUST contain the following properties:
 
 * `type` - Must be set to the string "subscribe". (String)
-* `topic` - The topic of the subscription.  See [Topic Format](#heading=h.o9utr0w7v7w6) below for more information.  (String)
+* `topic` - The topic of the subscription.  See [Topic Format](#topic-format) below for more information.  (String)
 
 Optionally, a subscription request MAY contain the following properties:
 
@@ -223,11 +188,3 @@ An Error Message MAY contain the following property:
   "subscriptionId": 2
 }
 ```
-
-### Notes
-
-1. Only Zetta object streams will qualify for this protocol.
-2. We should come up with a WebSocket sub-protocol type.
-3. We should investigate if [WAMP](http://wamp.ws/)/[STOMP](http://jmesnil.net/stomp-websocket/doc/) support would better serve our needs.
-4. Existing functionality should remain.  WebSocket URLs should be in context.
-5. Zetta needs language around clients parsing topics out of URLs to use with the generic subscription link.
