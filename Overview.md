@@ -9,7 +9,7 @@ Zetta is an API-first platform for the Internet of Things (IoT). This is a gener
     + [Scouts](#scouts)
     + [Apps](#apps)
     + [Server Extensions](#extensions)
-* [Linking](#linking)
+* [Secure linking](#linking)
 * [Apps](#apps)
 * [Zetta Deployment](#deployment)
 * [Zetta API](#where)
