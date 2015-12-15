@@ -4,9 +4,9 @@
 Welcome to the exciting world of Zetta, an open source platform for the Internet of Things!
 
 
-## Wiki contents
+## Zetta Doc Wiki contents
 
-This Wiki is the main doc site for Zetta.
+> This Wiki is the main doc site for Zetta.
 
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
