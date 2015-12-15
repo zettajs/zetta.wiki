@@ -13,23 +13,23 @@
 * [Hardware and software requirements](Hardware-and-Software-Requirements)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 
-##### Tutorials
+**Tutorials**
 * [Quick start](Quick-Start)
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
 
-##### Understanding Zetta
+**Understanding Zetta**
 
 * [Anatomy of a device](How-Drivers-Work)
 * [Linking servers](Linking-Servers)
 
-##### Using streams
+**Using streams**
 
 * [Using streams](Streams)
 * [Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
 
-#####Reference
+**Reference**
   * [[Zetta]]
   * [[Scout]]
   * [[Device]]
