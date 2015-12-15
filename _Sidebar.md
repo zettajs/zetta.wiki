@@ -5,7 +5,7 @@
 
 ###Zetta Wiki Contents
 
-[Wiki home](Home)
+* [Wiki home](Home)
 
 #### About Zetta
 
@@ -13,23 +13,23 @@
 * [Hardware and software requirements](Hardware-and-Software-Requirements)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 
-#### Tutorials
+##### Tutorials
 * [Quick start](Quick-Start)
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
 
-#### Understanding Zetta
+##### Understanding Zetta
 
 * [Anatomy of a device](How-Drivers-Work)
 * [Linking servers](Linking-Servers)
 
-#### Using streams
+##### Using streams
 
 * [Using streams](Streams)
 * [Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
 
-####Reference
+#####Reference
   * [[Zetta]]
   * [[Scout]]
   * [[Device]]
@@ -37,7 +37,7 @@
   * [[Client API]]
   * [[Logging]]
 
-####Projects you can build
+#####Projects you can build
     
   * [Car speed tracker system](http://www.zettajs.org/projects/2015/02/03/Car-Speed-Tracker-System.html)
   * [Home security system on Edison](http://www.zettajs.org/projects/2014/09/18/IoT-Security-System-Edison.html)
