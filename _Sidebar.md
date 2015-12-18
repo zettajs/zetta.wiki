@@ -26,7 +26,7 @@
 
 **Writing Zetta drivers**
 
-* [Finding zetta device drivers](Module-Search)
+* [Finding Zetta device drivers](Module-Search)
 * More coming soon... 
 
 **Using streams**
