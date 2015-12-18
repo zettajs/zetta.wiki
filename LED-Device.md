@@ -9,9 +9,9 @@ A Zetta device is software that models state and behavior for a physical device,
 
 ##About the device programming interface
 
-Zetta device drivers are written in Node.js (JavaScript). For some device platforms, such as Beaglebone Black and Edison, Node.js modules are easy to obtain and allow you to program your Zetta device directly and intuitively. For example, the BoneScript module provides a Node.js interface to Beagle devices, such as BeagleBone Black. 
+Zetta device drivers are written in Node.js (JavaScript). For some device platforms, such as Beaglebone Black and Edison, Node.js modules are easy to obtain and allow you to program your Zetta device directly and intuitively. For example, the [BoneScript](http://beagleboard.org/support/bonescript) module provides a Node.js interface to Beagle devices, such as BeagleBone Black. 
 
-You can find a list of [existing drivers](https://www.npmjs.com/search?q=zetta) in on the NPM site. 
+To find a list of existing drivers that are on NPM, you can use the [Zetta module search site](http://www.zettajs.org/modules/). For more information on finding existing drivers that are in the public domain, see [Searching for Zetta modules](./Module-Search.md).
 
 ### Use a REST client
 

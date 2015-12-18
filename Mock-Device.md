@@ -269,7 +269,7 @@ You might have noticed the transition action includes an `href` link. The link i
 
 The POST request to turn on the light looks something like this (you'll need to use the link provided in your own response, which has the correct device ID):
 
-`curl -i -X POST http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d ‘action=turn-on’`
+`curl -i -X POST -H http://127.0.0.1:1337/servers/Hello%20Zetta/devices/e6f5b480-e96e-4fdc-8718-91aeb0234c99 -d 'action=turn-on'`
 
 >Tip: To produce nicely formatted JSON from cURL, you can pipe the cURL response to this Python command to pretty-format the response: python -m json.tool. For example:
 
