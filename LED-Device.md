@@ -17,7 +17,7 @@ To find a list of existing drivers that are on NPM, you can use the [Zetta modul
 
 You'll have the best experience with this tutorial if you have a REST client like Postman or Advanced REST Client to try out the Zetta-generated REST APIs. These kinds of REST clients render responses with links you can click, making it easy to exercise a REST API. If you want to use cURL, you can try a utility, like the python JSON formatter that allow you to output readable results. For example:
 
-`curl http://localhost:3000 | python -m json.tool`
+`curl http://localhost:1337 | python -m json.tool`
 
 ### Start from the beginning
 
@@ -41,8 +41,8 @@ Here's a shorthand list of the steps:
 
     zetta()
      .name("Device Tutorial")   
-     .listen(3000, function(err) {
-       console.log("Zetta server is running on port 3000");
+     .listen(1337, function(err) {
+       console.log("Zetta server is running on port 1337");
      });
   ```
 
@@ -95,8 +95,8 @@ Now that we have a functioning Zetta server, let's create the simplest possible 
   zetta()
      .name("Device Tutorial")
      .use(DEVICE)
-     .listen(3000, function(err) {
-       console.log("Zetta server is running on port 3000");
+     .listen(1337, function(err) {
+       console.log("Zetta server is running on port 1337");
      });
   ```
 
@@ -105,7 +105,7 @@ Now that we have a functioning Zetta server, let's create the simplest possible 
 
   ```
   Sep-10-2015 15:27:10 [scout] Device (fake-device) 1d93c7b1-aa00-488f-b738-a9116f33efb7 was discovered
-  Sep-10-2015 15:27:10 [server] Server (Device Tutorial) Device Tutorial listening on http://127.0.0.1:3000
+  Sep-10-2015 15:27:10 [server] Server (Device Tutorial) Device Tutorial listening on http://127.0.0.1:1337
   ```
 
 
@@ -119,7 +119,7 @@ With just a few lines of code, you have a running Zetta server that has **discov
 
 * Write an init() function that takes a DeviceConfig object. As you'll see, there are many more methods you can call on the DeviceConfig object for setting device state, configuring state transitions, mapping state transitions to functions, streaming data, and more.
 
-So far, our device doesn't do anything, but we'll add code fix that next. We'll configure a mock device that blinks a mock LED. Once you understand how the mock device operates, wiring up a real device, such as an LED that blinks via Beaglebone Black hardware, is fairly easy. We'll show you how to do that in another tutorial. 
+So far, our device doesn't do anything, but we'll add code to fix that next. We'll configure a mock device that blinks a mock LED. Once you understand how the mock device operates, wiring up a real device, such as an LED that blinks via Beaglebone Black hardware, is fairly easy. We'll show you how to do that in another tutorial. 
 
 ## Configure the device
 
@@ -148,7 +148,7 @@ So far, our device doesn't do anything, but we'll add code fix that next. We'll 
 
     2. Set the initial state of the device to off: `.state('off')`
 
-    3. Give the device a name: .name(led)
+    3. Give the device a name: `.name(led)`
 
     4. Tell the device what transitions it allows for a particular state. In the case of an LED, when the state is "off", allow it to transition to "on", and vice versa. We express these transitions as follows:
 
@@ -190,11 +190,11 @@ So far, our device doesn't do anything, but we'll add code fix that next. We'll 
 
 4. Start the server: `node index.js` 
 
-5. In a REST client tool such as Postman or Advanced REST Client, hit the server URL: `http://localhost:3000`
+5. In a REST client tool such as Postman or Advanced REST Client, hit the server URL: `http://localhost:1337`
 
-6. Find the servers link and hit it: `http://localhost:3000/servers/Device%20Tutorial` 
+6. Find the servers link and hit it: `http://localhost:1337/servers/zetta-led-demo` 
 
-7. Now, find the href link in the `led` device entity. Follow this link. It takes you to the API for the device, which includes the available actions the device can take. It should look something like this: `http://localhost:3000/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce`
+7. Now, find the href link in the `led` device entity. Follow this link. It takes you to the API for the device, which includes the available actions the device can take. It should look something like this: `http://localhost:1337/servers/zetta-led-demo/devices/6fe9f109-9778-41be-9de9-c6e46b652cce`
 
     Notice the properties attribute indicates the current state is `off`. And the available action that can be performed on this device is `turn-on`. 
 
@@ -217,7 +217,7 @@ So far, our device doesn't do anything, but we'll add code fix that next. We'll 
                 ],
                 "name": "turn-on",
                 "method": "POST",
-                "href": "http://localhost:3000/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce",
+                "href": "http://localhost:1337/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce",
                 "fields": [
                     {
                         "name": "action",
@@ -259,7 +259,7 @@ Next, we'll implement the methods for turning the LED on and off. Then, we can u
 
 4. Save `device.js` and restart the Zetta server. 
 
-5. Go back to your REST client and walk back through the links, starting with http://localhost:3000, then the servers link http://localhost:3000/servers/Device%20Tutorial, and then the link for the device, http://localhost:3000/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce. 
+5. Go back to your REST client and walk back through the links, starting with `http://localhost:1337`, then the servers link `http://localhost:1337/servers/zetta-led-demo`, and then the link for the device, `http://localhost:1337/servers/zetta-led-demo/devices/6fe9f109-9778-41be-9de9-c6e46b652cce`. 
 
 6. You can see in the response, that the current state is `off`, and the transition action `turn-on` is available. To execute this action, you need to form a POST request. Here's how you can make the request in cURL (although your actual device ID will be different):
 
@@ -275,7 +275,7 @@ Next, we'll implement the methods for turning the LED on and off. Then, we can u
               ],
               "name": "turn-off",
               "method": "POST",
-              "href": "http://localhost:3000/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce",
+              "href": "http://localhost:1337/servers/Device%20Tutorial/devices/6fe9f109-9778-41be-9de9-c6e46b652cce",
               "fields": [
                   {
                       "name": "action",

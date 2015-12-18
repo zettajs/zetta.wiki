@@ -22,6 +22,11 @@ Welcome to the exciting world of Zetta, an open source platform for the Internet
 * [Anatomy of a device](How-Drivers-Work)
 * [Linking servers](Linking-Servers)
 
+**Writing Zetta drivers**
+
+* [Finding zetta device drivers](Module-Search)
+* More coming soon... 
+
 #### Using streams
 
 * [Using streams](Streams)
