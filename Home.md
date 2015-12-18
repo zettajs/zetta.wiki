@@ -24,7 +24,7 @@ Welcome to the exciting world of Zetta, an open source platform for the Internet
 
 **Writing Zetta drivers**
 
-* [Finding zetta device drivers](Module-Search)
+* [Finding Zetta device drivers](Module-Search)
 * More coming soon... 
 
 #### Using streams
