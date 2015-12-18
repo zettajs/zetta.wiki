@@ -11,6 +11,8 @@ The best way to see what's out there is to use the [Zetta modules search page](h
 
 The search page loads all the NPM projects that have the keyword `zetta` or `Zetta`. Then, you can search for specific device names within the results page. 
 
+[[images/module-search.png]]
+
 > Note: The search page omits some NPM projects that happen to have `zetta` or `Zetta` keywords that are not relevant to the `zettajs` open source project.  
 
 
