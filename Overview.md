@@ -1,5 +1,7 @@
 ## Introduction to Zetta
 
+[[images/module-search.png]]
+
 Zetta is an API-first platform for the Internet of Things (IoT). This is a general overview of core concepts Zetta developers need to know.
 
 * [What is Zetta?](#what)
