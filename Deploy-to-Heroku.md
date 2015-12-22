@@ -4,7 +4,7 @@
 
 2. Heroku will prompt you to setup a new Heroku account or log in with your existing account.
 
-3. Pick an app name, like ‘myherokuname-zetta’.
+3. Pick an app name, like `myherokuname-zetta`.
 
 You will now have a Zetta server instance running in the cloud.
 
@@ -12,11 +12,11 @@ You will now have a Zetta server instance running in the cloud.
 
 Linking Zetta servers together requires one line of code.
 
-1. In the server.js file that runs on your geo-distributed hub add the link() function to the zetta config:
+1. In the server.js file that runs on your geo-distributed hub add the `link()` function to the zetta config:
 
     `.link('http://myherokuname-zetta.herokuapp.com/')`
 
-2. Below is an example server.js file that inludes linking to a Zetta server running on Heroku.
+2. Below is an example `server.js` file that inludes linking to a Zetta server running on Heroku.
 
     ```js
     var zetta = require('zetta');
