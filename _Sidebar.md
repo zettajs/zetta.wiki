@@ -21,12 +21,13 @@
 
 **Understanding Zetta**
 
-* [Anatomy of a device](How-Drivers-Work)
+* [Anatomy of a device driver](How-Drivers-Work)
 * [Linking servers](Linking-Servers)
 
 **Writing Zetta drivers**
 
 * [Finding Zetta device drivers](Module-Search)
+* [Create a device driver from starter code](Create-Device-Driver)
 * More coming soon... 
 
 **Using streams**
