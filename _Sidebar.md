@@ -18,6 +18,7 @@
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
+* [Deploy a Zetta server to Heroku](Deploy-to-Heroku)
 
 **Understanding Zetta**
 
