@@ -20,6 +20,11 @@
 * [Use the browser client](Browser-Client)
 * [Deploy a Zetta server to Heroku](Deploy-to-Heroku)
 
+**Videos and webcasts**
+
+* [Zetta live webcast Part 1](https://www.youtube.com/watch?v=zXaM7eO_EoQ)
+* [Zetta live webcast Part 2](https://www.youtube.com/watch?v=WYbvt8ODACY)
+
 **Understanding Zetta**
 
 * [Anatomy of a device driver](How-Drivers-Work)
