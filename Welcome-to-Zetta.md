@@ -3,9 +3,9 @@
 
 ## Welcome to Zetta!
 
->**An API-First Internet of Things Platform**
-
 [[images/gizmos.png]]
+
+>**An API-First Internet of Things Platform**
 
 ### Get started
 
