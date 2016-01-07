@@ -16,17 +16,26 @@ For example, the Zetta driver for an LED on Arduino is named: `zetta-led-arduino
 
 ## Clone the starter project from GitHub
 
-Clone the Zetta starter driver to a new directory called `zetta-{device}-{platform}-driver`:
+Clone the Zetta starter driver to a new directory called `zetta-{device}-{platform}-driver`. You can do this in one step, like this:
 
-`git clone https://github.com/zettajs/zetta-starter-driver zetta-{device}-{platform}-driver`
+1. `git clone https://github.com/zettajs/zetta-starter-driver zetta-{device}-{platform}-driver`
 
->Replace `{device}` with the name of the device and `{platform}` with the name of the platform for the driver you are making.
+     Replace `{device}` with the name of the device and `{platform}` with the name of the platform for the driver you are making.
+
+     For example:
+
+     `git clone https://github.com/zettajs/zetta-starter-driver zetta-blinkled-beaglebone-driver`
+
 
 ## Run the example server
 
 1. Change to the new driver directory.
 
     `cd zetta-{device}-{platform}-driver`
+
+    For example:
+
+    `cd zetta-blinkled-bonescript-driver`
 
 2. Install default Zetta driver dependencies.
 
@@ -47,13 +56,13 @@ Clone the Zetta starter driver to a new directory called `zetta-{device}-{platfo
 6. Ensure you see expected startup messages in the terminal.
 
     ```
-    {timestamp} [scout] Device (starter) {id} was discovered
+    {timestamp} [scout] Device (starter) {id} was was provisioned from registry.
     {timestamp} [server] Server (server.name) server.name listening on http://127.0.0.1:1337
-    {timestamp} [Starter-log] DEFAULT: ./app.js is running
+    {timestamp} [Starter-log] DEFAULT: ./example/apps/starter_app.js is running
     {timestamp} [device] starter transition do   
     ```
 
-7. Ensure you see Starter in the Zetta browser and that the the state visualization updates.
+7. Ensure you see Starter in the Zetta browser and that the state visualization updates.
 
     [http://browser.zettajs.io/#/overview?url=http:%2F%2F127.0.0.1:1337](http://browser.zettajs.io/#/overview?url=http:%2F%2F127.0.0.1:1337)
 

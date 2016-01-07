@@ -31,14 +31,14 @@ Now we'll setup the constructor for our LED. Here you set parameters and initial
 
 Continue by adding this code to your `/devices/led/index.js` file:
 
-```javascript
-var Led = module.exports = function(pin) {
-  Device.call(this);
-  this.pin = pin || 'P9_41';
-};
+  ```javascript
+  var Led = module.exports = function(pin) {
+    Device.call(this);
+    this.pin = pin || 'P9_41';
+  };
 
-util.inherits(Led, Device);
-```
+  util.inherits(Led, Device);
+  ```
 
 * Line 3 tells the driver to use the pin you specify in `.use()` function in `server.js`, or uses the default of **P9_41**
 * On line 6, we inherit from the `Device` class with `util.inherits()` to get functionality for API generation.
