@@ -1,5 +1,17 @@
 
-[![Zetta Webcast Part 1](images/zetta-cast-p1.png)](https://www.youtube.com/watch?v=WYbvt8ODACY "Zetta Webcast Part 1")
+
+### Building with Zetta Series: Part 1
+
+A great introduction to Zetta. Matt Dobson walks through a basic Zetta project from start to finish. He models a simple state machine in Zetta, discusses the Zetta REST API, deploys his Zetta project to the cloud, and uses the Zetta browser to change the device state. 
+
+[![Building with Zetta Series: Part 1](images/zetta-cast-p1.png)](https://www.youtube.com/watch?v=zXaM7eO_EoQ "Building with Zetta Series: Part 1")
+
+
+### Building with Zetta Series: Part 2
+
+Matt continues his webcast series with a deeper dive into Zetta, including how to implement a scout (an app that queries for devices) and how to develop a more advanced device driver that accepts user input. 
+
+[![Building with Zetta Series: Part 2](images/zetta-cast-p2.png)](https://www.youtube.com/watch?v=WYbvt8ODACY "Building with Zetta Series: Part 2")
 
 
 
