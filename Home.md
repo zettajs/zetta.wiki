@@ -3,9 +3,11 @@
 
 [Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
 
-    An open source platform for the Internet of Things!
+Welcome to the exiting world of Zetta, an open source platform for the Internet of Things!
 
 ### Zetta Wiki Contents
+
+[Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta))
 
 #### About Zetta
 
