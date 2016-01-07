@@ -1,8 +1,6 @@
 
 ![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
 
-[Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
-
 Welcome to the exiting world of Zetta, an open source platform for the Internet of Things!
 
 ### Zetta Wiki Contents
