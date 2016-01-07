@@ -9,6 +9,11 @@
 
 ### Get started
 
+* **Learn about Zetta**
+
+    * [Official overview](https://github.com/zettajs/zetta/wiki/Overview)
+    * [FAQ](https://github.com/zettajs/zetta/wiki/Frequently-Asked-Questions)
+
 * **Start coding now!** 
 
     * [Hello, World!](https://github.com/zettajs/zetta/wiki/Quick-Start)
@@ -19,6 +24,11 @@
 
     * [Building with Zetta Series: Part 1](https://www.youtube.com/watch?v=zXaM7eO_EoQ&t=0m26s)
     * [Building with Zetta Series: Part 2](http://www.youtube.com/watch?v=WYbvt8ODACY&t=0m14s)
+
+* **Connect to the Zetta community!**
+
+    * [zetta-discuss](https://groups.google.com/forum/#!forum/zetta-discuss)
+    * [Share IoT projects](http://www.zettajs.org/projects/)
 
 ### Run everywhere
 
