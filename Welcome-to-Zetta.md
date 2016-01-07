@@ -5,7 +5,7 @@
 
 [[images/gizmos.png]]
 
->**An API-First Internet of Things Platform**
+>**An API-First Platform for the Internet of Things**
 
 ### Get started
 
