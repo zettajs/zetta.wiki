@@ -4,7 +4,7 @@
 
 A great introduction to Zetta. Matt Dobson walks through a basic Zetta project from start to finish. He models a simple state machine in Zetta, discusses the Zetta REST API, deploys his Zetta project to the cloud, and uses the Zetta browser to change the device state. 
 
-[![Building with Zetta Series: Part 1](images/zetta-cast-p1.png)](https://www.youtube.com/watch?v=zXaM7eO_EoQ?t=26s"Building with Zetta Series: Part 1")
+[![Building with Zetta Series: Part 1](images/zetta-cast-p1.png)](https://www.youtube.com/watch?v=zXaM7eO_EoQ&t=0m26s" Building with Zetta Series: Part 1")
 
 
 ### Building with Zetta Series: Part 2
