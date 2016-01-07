@@ -21,6 +21,7 @@
 
     * [Building with Zetta Series: Part 1](https://www.youtube.com/watch?v=zXaM7eO_EoQ&t=0m26s)
     * [Building with Zetta Series: Part 2](http://www.youtube.com/watch?v=WYbvt8ODACY&t=0m14s)
+    * [Videos and webcasts](https://github.com/zettajs/zetta/wiki/Zetta-Videos)
 
 * **Connect to the Zetta community!**
 
