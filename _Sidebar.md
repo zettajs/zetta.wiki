@@ -3,6 +3,8 @@
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
 
+[Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
+
 ####Zetta Wiki Contents
 
 * [Wiki home](Home)
