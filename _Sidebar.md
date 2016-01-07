@@ -47,7 +47,7 @@
   * [[Device]]
   * [[Apps]]
   * [[Client API]]
-  * [[Zetta-Server-to-Server-Protocol-(Z2Z)-DRAFT]]
+  * [[https://github.com/zettajs/zetta/wiki/Zetta-Server-to-Server-Protocol-(Z2Z)-%5BDRAFT%5D]]
   * [[Logging]]
 
 #####Projects you can build
