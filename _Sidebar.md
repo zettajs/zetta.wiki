@@ -3,14 +3,13 @@
 | Need help? Visit the [Zetta Discuss List](https://groups.google.com/forum/#!forum/zetta-discuss) ! |
   :-----------------------------------------------------------------------------------:
 
-[Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
-
 ####Zetta Wiki Contents
 
 * [Wiki home](Home)
 
 **About Zetta**
 
+* [Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
 * [Overview](Overview)
 * [Hardware and software requirements](Hardware-and-Software-Requirements)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
