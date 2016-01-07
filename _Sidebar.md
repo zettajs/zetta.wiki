@@ -47,6 +47,7 @@
   * [[Device]]
   * [[Apps]]
   * [[Client API]]
+  * [[Zetta-Server-to-Server-Protocol-(Z2Z)-DRAFT]]
   * [[Logging]]
 
 #####Projects you can build
