@@ -11,17 +11,17 @@ Welcome to the exciting world of Zetta, an open source platform for the Internet
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
 
+#### Videos and webcasts
+
+* [Learn about Zetta!](Zetta-Videos)
+
 #### Tutorials
+
 * [Quick start](Quick-Start)
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
 * [Use the browser client](Browser-Client)
 * [Deploy a Zetta server to Heroku](Deploy-to-Heroku)
-
-**Videos and webcasts**
-
-* [Zetta live webcast Part 1](https://www.youtube.com/watch?v=zXaM7eO_EoQ)
-* [Zetta live webcast Part 2](https://www.youtube.com/watch?v=WYbvt8ODACY)
 
 #### Understanding Zetta
 
