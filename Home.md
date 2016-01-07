@@ -7,10 +7,9 @@ Welcome to the exiting world of Zetta, an open source platform for the Internet 
 
 ### Zetta Wiki Contents
 
-[Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta))
-
 #### About Zetta
 
+* [Welcome to Zetta!](https://github.com/zettajs/zetta/wiki/Welcome-to-Zetta)
 * [[Overview]]
 * [[Hardware and Software Requirements]]
 * [[Frequently Asked Questions]]
