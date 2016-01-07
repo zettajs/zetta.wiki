@@ -1,15 +1,24 @@
 
 ![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
 
-# Welcome to Zetta!
+## Welcome to Zetta!
 
 >**An API-First Internet of Things Platform**
 
+[[images/gizmos.png]]
+
 ### Get started
 
-* **Start coding now!** [Quick start](https://github.com/zettajs/zetta/wiki/Quick-Start)
+* **Start coding now!** 
 
-* **Watch videos:** [Videos and webcasts](https://github.com/zettajs/zetta/wiki/Zetta-Videos)
+    * [Hello, World!](https://github.com/zettajs/zetta/wiki/Quick-Start)
+    * [A simple state machine](https://github.com/zettajs/zetta/wiki/Mock-Device)
+    * [A mock LED device](https://github.com/zettajs/zetta/wiki/LED-Device)
+
+* **Learn from videos:** 
+
+    * [Building with Zetta Series: Part 1](https://www.youtube.com/watch?v=zXaM7eO_EoQ&t=0m26s)
+    * [Building with Zetta Series: Part 2](http://www.youtube.com/watch?v=WYbvt8ODACY&t=0m14s)
 
 ### Run everywhere
 
@@ -28,6 +37,5 @@ Zetta turns any device into an API. Zetta servers communicate with microcontroll
 Building Internet of Things systems is complex. Zetta provides helpful abstractions for increased developer productivity while also giving direct access to underlying protocols and conventions allowing you to focus on the big picture without losing track of the details so that you joyfully transform sensors, actuators and controllers into big, creative applications.
 
 [[images/code-3.png]]
-
 
 
