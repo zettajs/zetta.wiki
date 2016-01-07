@@ -17,8 +17,8 @@
 * **Start coding now!** 
 
     * [Hello, World!](https://github.com/zettajs/zetta/wiki/Quick-Start)
-    * [A simple state machine](https://github.com/zettajs/zetta/wiki/Mock-Device)
-    * [A mock LED device](https://github.com/zettajs/zetta/wiki/LED-Device)
+    * [Model a simple state machine](https://github.com/zettajs/zetta/wiki/Mock-Device)
+    * [Build mock LED device](https://github.com/zettajs/zetta/wiki/LED-Device)
 
 * **Learn from Zetta videos:** 
 
