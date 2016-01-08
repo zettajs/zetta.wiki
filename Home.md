@@ -41,8 +41,6 @@ zetta()
  .listen(3000);
 ```
 
-[[images/code-1.png]]
-
 ### API every Thing
 
 Zetta turns any device into an API. Zetta servers communicate with microcontrollers like Arduino and Spark Core giving every device a REST API both locally and in the cloud. Zetta's [reactive hypermedia](http://en.wikipedia.org/wiki/Reactive_hypermedia) design marries [reactive programming](http://en.wikipedia.org/wiki/Reactive_programming) with [Siren hypermedia APIs](https://github.com/kevinswiber/siren) so that you can assemble distributed systems of devices that communicate and react via APIs.
@@ -53,6 +51,22 @@ Zetta turns any device into an API. Zetta servers communicate with microcontroll
 
 Building Internet of Things systems is complex. Zetta provides helpful abstractions for increased developer productivity while also giving direct access to underlying protocols and conventions allowing you to focus on the big picture without losing track of the details so that you joyfully transform sensors, actuators and controllers into big, creative applications.
 
-[[images/code-3.png]]
+```javascript
+module.exports = function(server) {
+  var alarmQuery = server
+    .from('office')
+    .where({type: 'alarm'});
+  var motionDetectorQuery = server
+    .from('warehouse')
+    .where({type: 'motionDetector'});
+
+  server.observe([alarmQuery, motionDetectorQuery],
+    function(alarm, motionDetector) {
+      motionDetector.on('motion', function() {
+        alarm.call('activate', function() {});
+      });
+    });
+}
+```
 
 
