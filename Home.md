@@ -47,6 +47,28 @@ Zetta turns any device into an API. Zetta servers communicate with microcontroll
 
 [[images/gizmos.png]]
 
+```javascript
+GET /servers/321/devices/123
+Host: cloud.herokuapp.com
+Accept: application/vnd.siren+json
+
+{
+  "class": [
+   "device"
+  ],
+  "properties": {
+   "id": "123",
+   "type": "arm",
+   "name": "Robot Arm",
+   "state": "standby"
+  },
+  "actions": [{
+   "name": "move-claw",
+   "method": "POST",
+
+...
+```
+
 ### Code with Joy
 
 Building Internet of Things systems is complex. Zetta provides helpful abstractions for increased developer productivity while also giving direct access to underlying protocols and conventions allowing you to focus on the big picture without losing track of the details so that you joyfully transform sensors, actuators and controllers into big, creative applications.
