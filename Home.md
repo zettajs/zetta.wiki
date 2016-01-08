@@ -19,7 +19,7 @@
     * [Model a simple state machine](https://github.com/zettajs/zetta/wiki/Mock-Device)
     * [Build mock LED device](https://github.com/zettajs/zetta/wiki/LED-Device)
 
-* **Learn from Zetta videos:** 
+* **Learn from Zetta videos** 
 
     * [Videos and webcasts](https://github.com/zettajs/zetta/wiki/Zetta-Videos)
 
