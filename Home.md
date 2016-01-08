@@ -45,8 +45,6 @@ zetta()
 
 Zetta turns any device into an API. Zetta servers communicate with microcontrollers like Arduino and Spark Core giving every device a REST API both locally and in the cloud. Zetta's [reactive hypermedia](http://en.wikipedia.org/wiki/Reactive_hypermedia) design marries [reactive programming](http://en.wikipedia.org/wiki/Reactive_programming) with [Siren hypermedia APIs](https://github.com/kevinswiber/siren) so that you can assemble distributed systems of devices that communicate and react via APIs.
 
-[[images/gizmos.png]]
-
 ```javascript
 GET /servers/321/devices/123
 Host: cloud.herokuapp.com
