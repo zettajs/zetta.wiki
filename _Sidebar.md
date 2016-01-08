@@ -5,11 +5,10 @@
 
 ####Zetta Wiki Contents
 
-* [Wiki home](Home)
+* [Welcome to Zetta!](Home)
 
 **About Zetta**
 
-* [Welcome to Zetta!](Home)
 * [Overview](Overview)
 * [Hardware and software requirements](Hardware-and-Software-Requirements)
 * [Frequently Asked Questions](Frequently-Asked-Questions)
