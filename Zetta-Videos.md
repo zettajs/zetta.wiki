@@ -14,4 +14,11 @@ Matt continues his webcast series with a deeper dive into Zetta, including how t
 [![Building with Zetta Series: Part 2](images/zetta-cast-p2.png)](http://www.youtube.com/watch?v=WYbvt8ODACY&t=0m14s "Building with Zetta Series: Part 2")
 
 
+### Building with Zetta Series: Part 3
+
+In this webcast, Matt prototypes a real Zetta project out that uses hardware. He writes a scout and a driver for the Arduino.
+
+[![Building with Zetta Series: Part 3](images/zetta-cast-p2.png)](https://www.youtube.com/watch?v=CIGnQUSWjm4&t=0m21s "Building with Zetta Series: Part 3")
+
+
 
