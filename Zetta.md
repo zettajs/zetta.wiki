@@ -3,6 +3,28 @@
 This is the base module for Zetta. It is accessed by using `require('zetta')` in node. This class exposes functionality
 for standing up your Zetta server, and linking to the cloud.
 
+##### Zetta Options
+
+* `registry` DeviceRegistry Class - Used to override default DeviceRegistry. See [zetta-memory-registry](https://github.com/zettajs/zetta-memory-registry) for example.
+* `peerRegistry` PeerRegistry Class - Used to override default PeerRegistry. See [zetta-memory-registry](https://github.com/zettajs/zetta-memory-registry) for example.
+* `tls` Object - Include TLS options to the http/https server exposed by zetta.
+
+```js
+var zetta = require('zetta');
+
+var options = {
+  tls: {
+    key: fs.readFileSync('./key.pem'),
+    cert: fs.readFileSync('./cert.pem')
+  }
+};
+
+zetta(options)
+  .listen(443)
+
+```
+
+
 ##### Method: name(name)
 
 * `name` String

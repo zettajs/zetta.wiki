@@ -188,3 +188,51 @@ An Error Message MAY contain the following property:
   "subscriptionId": 2
 }
 ```
+
+### Ping Request
+
+Upon receipt of a Ping request, the server MUST send a Pong message in response.  The server SHOULD respond with Pong frame as soon as is practical.
+
+A server MAY send a Ping request to the client any time after the connection is established and before the connection is closed.
+
+NOTE: A Ping frame may serve either as a keepalive or as a means to verify that the remote endpoint is still responsive.
+
+A Ping request MUST contain the following properties:
+
+* `type` - Must be set to the string "ping". (String)
+
+Optionally, a Ping request MAY contain the following properties:
+
+* `data` - Optional “Application data”, will be returned in the Pong response. (String)
+
+#### Example
+
+```json
+{
+  "type": "ping",
+  "data": "Optional data"
+}
+```
+
+### Pong Message
+
+A Pong message is sent in response to a Ping request and MUST have identical "Application data" as found in the “data” field of the Ping request being replied to.
+
+A Pong Message MUST contain the following properties:
+
+* `type` - Must be set to the string "pong". (String)
+* `timestamp` - A UTC timestamp of when the message was sent.  (Number)
+
+Optionally, a Pong Message MAY contain the following properties:
+
+* `data` - “Application data”, if present in the Ping request being replied to. (String)
+
+#### Example
+
+```json
+{
+  "type": "pong",
+  "timestamp": 1442944840135,
+  "data": "Optional data"
+}
+```
