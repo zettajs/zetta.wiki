@@ -2,8 +2,6 @@
 
 >**An API-First Platform for the Internet of Things**
 
-[[images/things.png]]
-
 ### Get started
 
 * **Learn about Zetta**
