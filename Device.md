@@ -1,45 +1,140 @@
-#### Class: Device
+## Device class
 
-This is a zetta device modeled in software. With zetta you can create state machines for all of your devices that conditionally allow functionality to be exposed based on the `state` property.
-You should inherit from this class and implement the init function `require('zetta').Driver`.
+This class models a device. You define in this class device states and allowable transitions, and map transitions to JavaScript functions that control the actual device state. For example, you could model a light switch with two states: on and off. 
+
+### What you need to know
+
+When Zetta finds a device on-line that matches the type (or other attribute) of a device class, Zetta instantiates the Device. It then generates a REST API that lets clients interact with the device.
+
+### Usage
+
+You can make Zetta aware of a Device by adding it to the Zetta server directly, as shown below:
 
 ```javascript
+// server.js
+var zetta = require('zetta');
+var MyDevice = require('./device.js');
+
+  zetta()
+    .name('My Server')
+    .use(MyDevice)
+    .listen(1337);
+  });
+```
+
+You can also add a Device directly to a Scout class, as shown in the Scout class reference. 
+
+### Sample implementation
+
+When developing a Device, follow this general pattern:
+
+1. Add required modules. You must require the Device class itself. The `util` module provides useful functions for doing inheritance.  
+2. Construct a Device object.
+3. Implement the `init()` function. 
+ 
+
+```javascript
+// device.js
+var Device = require('zetta').Device;
 var util = require('util');
-var Device = require('zetta-device');
 
-function DeviceDriver(){
-  Device.call(this);
-}
-util.inherits(DeviceDriver, Device);
+var StateMachineDevice = module.exports = function() {
+     Device.call(this);
+    }
+
+util.inherits(StateMachineDevice, Device);
+
+
+StateMachineDevice.prototype.init = function(config) {
+      
+      // Set up the state machine 
+      config
+        .type('state_machine')
+        .state('off')
+        .name("State Machine Device");
+
+      config
+        // Define the transitions allowed by the state machine
+        .when('off', {allow: ['turn-on']})
+        .when('on', {allow: ['turn-off']})
+
+        // Map the transitions to JavaScript methods
+        .map('turn-off', this.turnOff)
+        .map('turn-on', this.turnOn)
+    }
+
+
+    StateMachineDevice.prototype.turnOff = function(cb) {
+      this.state = 'off';
+      cb();
+    }
+
+    StateMachineDevice.prototype.turnOn = function(cb) {
+      this.state = 'on';
+      cb();
+    }
 ```
 
-##### Property: Device#state
+## Properties
 
-This is the current state of your device modeled in software.
+#### Device.state
 
-##### Method: Device#init(config)
+The current state of the Device object.
 
-* `config` DeviceConfig
+## Methods
 
-This method should be implemented by you. The argument `config` is a configuration object that will allow you to setup your state machine, name your object, and give it a type.
+#### Device.init(config)
 
-```javascript
-DeviceDriver.prototype.init = function(config) {
-  config
-    .type('device')
-    .state('on')
-    .name('CoolDevice')
-};
+The `init()` function is called once, and initializes the initial state of the Device. It also is where you define the devices allowable transitions and map transitions to JavaScript functions.
 
+**Arguments**
+
+* **config** A DeviceConfig object that lets you to set up your state machine, name the object, give it a type, and define transitions and mappings.
+
+**Example**
+
+```js
+BeagleBoneLedDevice.prototype.init = function(config) {
+      
+      // Set up the state machine 
+      config
+        .type('beaglebone_led')
+        .state('off')
+        .name('BeagleBone LED Device: ' + this.assignedPin);
+
+      config
+        // Define the transitions allowed by the state machine
+        .when('off', {allow: ['turn-on']})
+        .when('on', {allow: ['turn-off']})
+
+        // Map the transitions to JavaScript methods
+        .map('turn-off', this.turnOff)
+        .map('turn-on', this.turnOn)
+    }
 ```
 
-##### Method: DeviceConfig#when(state, options)
+#### config.type(string)
 
-* `state` String
-*  `options` Object
+Specify the device type. The type can be used in device queries to find the device. 
 
-The `when` method on device config allows you to set what transitions are available in a particular state. The first argument of state should be a valid
-state for the object, and the second takes an options object with a property called `allow` where you can define the available transitions for the state.
+#### config.state(string)
+
+Set initial state of the device. 
+
+#### config.name(string)
+
+Specify a name for the device. The name is useful for clients that need to crawl the device REST API. 
+
+#### config.when(state, options)
+
+Allows you to set what transitions are available in a particular state. This method conditionally sets available transitions for your state machine based on the `state` property.
+
+**Arguments**
+
+* **state** - (string) A valid state for the device. 
+*  **options** - An object with a property called `allow` where you can define the available transitions for the state.
+
+**Example**
 
 ```javascript
 DeviceDriver.prototype.init = function(config) {
@@ -48,16 +143,18 @@ DeviceDriver.prototype.init = function(config) {
 };
 ```
 
-This method will conditionally set available transitions for your state machine based on the `state` property.
 
-##### Method: DeviceConfig#map(transition, func, [options])
+#### config.map(transition, func, [options])
 
-* `transition` String
-* `func` Function
-* `options` Array of Object
+Maps transitions to JavaScript functions. Whenever a transition is called on a state machine the corresponding function will be executed. 
 
-This method allows you to map transitions to functions. Whenever a transition is called on a state machine the corresponding function will be executed. The
-`options` array is where inputs to the transition are defined.
+**Arguments**
+
+* **transition** - (string) The name of the transition.
+* **func** - (function) - A valid function on the Device object. 
+* **options** - (array of objects) Defines input arguments to the transition functions.
+
+**Example**
 
 ```javascript
 DeviceDriver.prototype.init = function(config) {
@@ -67,22 +164,25 @@ DeviceDriver.prototype.init = function(config) {
 };
 
 DeviceDriver.prototype.turnOn = function(cb) {
-
+  // do something
 };
 
 DeviceDriver.prototype.strobe = function(amount, cb ){
-
+  // do something
 };
 ```
 
-##### Method: DeviceConfig#stream(name, func, [options])
+#### config.stream(name, func, [options])
 
-* `name` String
-* `func` Function
-* `options` Object
+Lets you set up streaming data out of Zetta.
 
-`stream` will allow for setting up streaming data out of zetta. The first argument `name` is to identify the stream, the second argument `func` is a callback function
-that is executed to provide a user with a stream. The third argument `options` will allow a user to define the type of stream to be created `object` or `binary`
+**Arguments**
+
+* **name** - (string) The name of the stream.
+* **func** - (function) - A callback function that is executed to provide a user with a stream.
+* **options** - Allows a user to define the type of stream to be created `object` or `binary`
+
+**Example**
 
 ```javascript
 DeviceDriver.prototype.init = function(config) {
@@ -98,31 +198,38 @@ DeviceDriver.prototype.streamValue = function(stream) {
 ```
 
 
-##### Method: DeviceConfig#monitor(name)
+#### config.monitor(name)
 
-* `name` String
+Stream a property from your device instance out of Zetta. Zetta monitors the property for changes, and if they occur publishes an event down the stream.
 
-Stream a property from your device instance out of zetta. Zetta will monitor the property for changes, and if they occur will publish an event down the stream.
+**Argument**
+
+* **name** - (string) The name of the property to monitor. 
+
+**Example**
 
 ```javascript
 function DeviceDriver() {
-  this.blah = 0;
+  this.color = 0;
 }
 
 DeviceDriver.prototype.init = function(config) {
   config
-    .monitor('blah');
+    .monitor('color');
 }
 ```
 
-##### Method: DeviceConfig#remoteFetch(handler)
+#### config.remoteFetch(handler)
 
-* `handler` Function
-
+Takes a handler that is called when the device properties are returned to the API or Zetta to Zetta protocols. You can use this handler to configure what is sent to the API. `name`, `id` and `type` are automatically appended the object returned. Any properties with a leading underscore will be filtered. For example the following device will only return `blah` and `other` properties to the API along with `name`, `id` and `type`.
 
 By default all properties on the device are returned to the API except properties with a leading underscore and properties with the type functions.
 
-Remote fetch takes a handler that is called when the device properties are returned to the API or Zetta to Zetta protocols. You can use this handler to configure what is sent to the API. `name`, `id` and `type` are automatically appended the object returned. Any properties with a leading underscore will be filtered. For example the following device will only return `blah` and `other` properties to the API along with `name`, `id` and `type`.
+**Argument**
+
+* **handler** - (function) Called when the device properties are returned to the API or Zetta to Zetta protocols.
+
+**Example** 
 
 ```js
 function DeviceDriver() {
@@ -144,13 +251,15 @@ DeviceDriver.prototype.init = function(config) {
 
 ```
 
-##### Method: DeviceConfig#remoteUpdate(handler)
-
-* `handler` Function
+#### config.remoteUpdate(handler)
 
 By default when a PUT is made to a device resource on the API zetta updates the device by updating the internal properties to the payload supplied in the request and removing any that did not exist.
 
-Remote update takes a handler function that can be used to alter this functionality. You can manually select which properties can be updated remotely and provide extra validation.
+**Argument**
+
+* **handler** - (function) A handler function that can be used to alter the default functionality. You can manually select which properties can be updated remotely and provide extra validation.
+
+**Example** 
 
 ```js
 function DeviceDriver() {
@@ -178,13 +287,15 @@ DeviceDriver.prototype.init = function(config) {
 
 ```
 
-##### Method: DeviceConfig#remoteDestroy(handler)
-
-* `handler` Function
+#### config.remoteDestroy(handler)
 
 By default when a DELETE is made to a device resource on the API zetta destroys the device. It will no longer appear in the Zetta HTTP API.
 
-Remote destroy takes a handler function that can be used to alter this functionality. You can manually set whether or not device drivers of this type can be destroyed in the API.
+**Argument**
+
+* **handler** - (function) A handler function that can be used to alter the default functionality. You can manually set whether or not device drivers of this type can be destroyed in the API.
+
+**Example** 
 
 ```js
 function DeviceDriver() {
@@ -211,9 +322,15 @@ DeviceDriver.prototype.init = function(config) {
 
 ```
 
-##### Method: Device#destroy()
+#### Device.destroy()
 
-This method will remove a device driver from the Zetta internals. It will no longer show up in the API, or be usable in apps. It will cause the device to emit the `"destroy"` event.
+Removes a device driver from the Zetta internals. It will no longer show up in the API, or be usable in apps. It will cause the device to emit the `destroy` event.
+
+**Arguments**
+
+None.
+
+**Example**
 
 ```javascript
 function foo(led) {
@@ -223,9 +340,15 @@ function foo(led) {
 }
 ```
 
-##### Method: Device#call(name, [arguments], [cb])
+#### Device.call(name, [arguments], [cb])
 
-This method will call a transition on your state machine. It will take n number of arguments needed to perform the transition, and an optional callback that is executed when the transition completes.
+Calls a transition on your state machine. 
+
+**Arguments**
+
+* **name** - (string) The name of the transition to call. 
+* **arguments** - Any number of arguments that need to be passed to the transition call. 
+* **callback** - (function) An optional callback that is executed when the transition completes.
 
 ```javascript
 function foo(led) {
