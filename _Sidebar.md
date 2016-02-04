@@ -41,13 +41,14 @@
 * [Using multiplexed WebSocket streams](Multiplexed-Websocket-Streams)
 
 **Reference**
-  * [[Zetta]]
-  * [[Scout]]
-  * [[Device]]
-  * [[Apps]]
+
+  * [[Device class]]
+  * [[Logger class]]
+  * [[Scout class]]
+  * [[Zetta class]]
+  * [[App module API]]
   * [[Client API]]
   * [Server to Server Protocol](https://github.com/zettajs/zetta/wiki/Zetta-Server-to-Server-Protocol-(Z2Z)-%5BDRAFT%5D)
-  * [[Logging]]
 
 #####Projects you can build
     
