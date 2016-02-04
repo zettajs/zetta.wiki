@@ -42,10 +42,10 @@
 
 **Reference**
 
-  * [[Device class]]
-  * [[Logger class]]
-  * [[Scout class]]
-  * [[Zetta class]]
+  * [Device class](Device)
+  * [Logger class](Logging)
+  * [Scout class](Scout)
+  * [Zetta class](Zetta)
   * [[App module API]]
   * [[Client API]]
   * [Server to Server Protocol](https://github.com/zettajs/zetta/wiki/Zetta-Server-to-Server-Protocol-(Z2Z)-%5BDRAFT%5D)
