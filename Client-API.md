@@ -1,6 +1,87 @@
 # Client API
 
-The Zetta API uses Siren as its media type.  More information can be found at http://sirenspec.org
+This topic is the reference for the Zetta client API. The client API is the REST-based, hypermedia API that Zetta generates for devices and that allows clients to interact with devices on the Internet over HTTP. 
+
+This reference is of particular interest to client app developers who wish to create applications that interact with devices exposed by Zetta.
+
+>The Zetta API uses Siren as its media type.  More information can be found at http://sirenspec.org
+
+## Example
+
+Here is an example response illustrating the Zetta client API. In this case, the response describes a specific device and its properties, actions, and related links. A client can crawl such responses to determine what actions a specific device is capable of performing, and execute those actions using links provided in the response itself. 
+
+```json
+{
+  "class": [
+    "device",
+    "state_machine"
+  ],
+  "properties": {
+    "id": "7cbf5759-4106-4985-83aa-e970fe13490d",
+    "name": "State Machine Device",
+    "type": "state_machine",
+    "state": "on"
+  },
+  "actions": [
+    {
+      "class": [
+        "transition"
+      ],
+      "name": "turn-off",
+      "method": "POST",
+      "href": "http://127.0.0.1:1337/servers/State%20Machine%20Server/devices/7cbf5759-4106-4985-83aa-e970fe13490d",
+      "fields": [
+        {
+          "name": "action",
+          "type": "hidden",
+          "value": "turn-off"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": [
+        "self",
+        "edit"
+      ],
+      "href": "http://127.0.0.1:1337/servers/State%20Machine%20Server/devices/7cbf5759-4106-4985-83aa-e970fe13490d"
+    },
+    {
+      "title": "State Machine Server",
+      "rel": [
+        "up",
+        "http://rels.zettajs.io/server"
+      ],
+      "href": "http://127.0.0.1:1337/servers/State%20Machine%20Server"
+    },
+    {
+      "rel": [
+        "http://rels.zettajs.io/type",
+        "describedby"
+      ],
+      "href": "http://127.0.0.1:1337/servers/State%20Machine%20Server/meta/state_machine"
+    },
+    {
+      "title": "state",
+      "rel": [
+        "monitor",
+        "http://rels.zettajs.io/object-stream"
+      ],
+      "href": "ws://127.0.0.1:1337/servers/State%20Machine%20Server/events?topic=state_machine%2F7cbf5759-4106-4985-83aa-e970fe13490d%2Fstate"
+    },
+    {
+      "title": "logs",
+      "rel": [
+        "monitor",
+        "http://rels.zettajs.io/object-stream"
+      ],
+      "href": "ws://127.0.0.1:1337/servers/State%20Machine%20Server/events?topic=state_machine%2F7cbf5759-4106-4985-83aa-e970fe13490d%2Flogs"
+    }
+  ]
+}
+```
+
 
 ## The Root URI /
 
