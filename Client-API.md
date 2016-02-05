@@ -83,7 +83,7 @@ Here is an example response illustrating the Zetta client API. In this case, the
 
 ## About the API
 
-The Zetta client API uses the hypermedia specification [Siren](http://sirenspec.org) as its media type.  You cand find definitions of the parts of the API, such as classes, properties, links, actions, and more, in the [Siren specification](http://sirenspec.org). 
+The Zetta client API uses the hypermedia specification [Siren](http://sirenspec.org) as its media type.  You can find definitions of the parts of the API, such as classes, properties, links, actions, and more, in the [Siren specification](http://sirenspec.org). 
 
 ## The Root URI /
 
