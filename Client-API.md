@@ -4,8 +4,6 @@ This topic is the reference for the Zetta client API. The client API is the REST
 
 This reference is of particular interest to client app developers who wish to create applications that interact with devices exposed by Zetta.
 
->The Zetta API uses Siren as its media type.  More information can be found at http://sirenspec.org
-
 ## Example
 
 Here is an example response illustrating the Zetta client API. In this case, the response describes a specific device and its properties, actions, and related links. A client can crawl such responses to determine what actions a specific device is capable of performing, and execute those actions using links provided in the response itself. 
@@ -82,6 +80,10 @@ Here is an example response illustrating the Zetta client API. In this case, the
 }
 ```
 
+
+## About the API
+
+The Zetta client API uses the hypermedia specification [Siren](http://sirenspec.org) as its media type.  You cand find definitions of the parts of the API, such as classes, properties, links, actions, and more, in the [Siren specification](http://sirenspec.org). 
 
 ## The Root URI /
 
