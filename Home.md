@@ -20,7 +20,7 @@
 
 * **Learn from Zetta videos** 
 
-    * **NEW!** [Videos and webcasts](https://github.com/zettajs/zetta/wiki/Zetta-Videos)
+    * **NEW!** [Building with Zetta: Webcast series](https://github.com/zettajs/zetta/wiki/Zetta-Videos)
 
 * **Connect to the Zetta community!**
 
