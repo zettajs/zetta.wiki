@@ -15,11 +15,11 @@
 
 **Videos and webcasts**
 
-* [Building with Zetta](Zetta-Videos)
+* NEW! [Building with Zetta](Zetta-Videos)
 
 **Tutorials**
 
-* [Zetta tutorial series](https://github.com/zettajs/zetta-tutorials)
+* NEW! [Zetta tutorial series](https://github.com/zettajs/zetta-tutorials)
 * [Quick start](Quick-Start)
 * [Configure a simple device](Mock-Device)
 * [Build a mock LED device](LED-Device)
