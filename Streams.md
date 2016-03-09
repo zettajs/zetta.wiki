@@ -2,6 +2,15 @@
 
 Zetta provides an easy way to stream data from streams to clients using web sockets. Below are some considerations for what this data would look like coming out of the system.
 
+For example, using a single, dedicated WebSocket, this subscribes only to the state stream for this particular device:
+```json
+{
+  title: "state",
+  rel: 
+  ["monitor","http://rels.zettajs.io/object-stream"],
+  href: "ws://zetta-cloud-2.herokuapp.com/servers/Detroit/events?topic=display%2F0d919602-8755-4727-9832-970efc17c63d%2Fstate"
+},
+```
 Some general notes on the Stream Responses.
 
 1. `topic` is what is used to subscribe to the stream in general. For single stream readings it will be `<device type>/<device-uuid>/<stream name>`
