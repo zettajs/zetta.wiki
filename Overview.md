@@ -26,7 +26,7 @@ Zetta is an API-first platform for the Internet of Things (IoT). This is a gener
 
 * **Protocol agnostic** - Zetta can support almost all device protocols, and mediate them to HTTP. 
 
-* **Persistent connections** - Zetta can create persistent connections between servers to expose APIs in new and unqiue ways. You can peer a Zetta server in your home with a server in the cloud, and allow for access to devices on the open internet.
+* **Persistent connections** - Zetta can create persistent connections between servers to expose APIs in new and unique ways. You can peer a Zetta server in your home with a server in the cloud, and allow for access to devices on the open internet.
 
 * **App creation** - Zetta allows you to write stateless applications that live in the server itself. You can query for devices, and wire up interactions between them in these applications. The apps run consistently whether or not your hub has internet connectivity.
 
