@@ -181,7 +181,7 @@ None.
 
 #### Class
 
-The class for this Zetta endpoint is `"root"`.
+The class for this Zetta endpoint is `"server"`.
 
 #### Properties
 
