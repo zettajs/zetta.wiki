@@ -11,9 +11,15 @@ Zetta exposes a link on the root resource of the Client API.
 
 After a client’s initial connection, no streams will be subscribed to implicitly.  Subscription requests must be sent over the WebSocket.  Then event messages will be received.
 
+There is an optional query parameter that can be set `filterMultiple` that when set to `true` will only return unique messages to a client once regardless of the number of subscriptions that match the topic. When receiving the Event Message `subscriptionId` becomes an array of subscription ids that are fulfilled for that message.
+
 The pattern for topic names can be derived from information about a server, a device, and a stream:
 
 `{server-name}/{device-type}/{device-id}/{stream-name}`
+
+For a CaQL device query the format for the topic is:
+
+`{server-name}/query/{CaQL query}`
 
 ### Subscription Request
 
