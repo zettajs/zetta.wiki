@@ -306,17 +306,11 @@ function DeviceDriver() {
 DeviceDriver.prototype.init = function(config) {
   config
     .name('Light Bulb One')
-    .remoteDestroy(function(err, cb) {
-      if(err) {
-        console.log(err);
-        //Error occurred don't delete. 
-        return cb(err);
-      } else {
-        //can destroy
-        cb(null, true);
-        //cannot destroy
-        cb(null, false);
-      }
+    .remoteDestroy(function(cb) {
+      //can destroy
+      cb(null, true);
+      //cannot destroy
+      cb(null, false);
     });
 }
 
