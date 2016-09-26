@@ -412,7 +412,7 @@ The rel for this entity is `"http://rels.zettajs.io/device"`.
 }
 ```
 
-## The Device URI /servers/<server name>/devices/<device id>
+## The Device URI /servers/\<server name\>/devices/\<device id\>
 
 #### Class
 
