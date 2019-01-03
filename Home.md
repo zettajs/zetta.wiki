@@ -1,6 +1,6 @@
 ## Welcome to Zetta!
 
-![Zetta logo](http://www.zettajs.org/images/logos/zetta-logo.png)
+![Zetta logo](http://www.zettajs.com/images/logos/zetta-logo.png)
 
 >**An API-First Platform for the Internet of Things**
 
